@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>حسن نت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  height:100%;
+  font-family:'Cairo',sans-serif;
+  direction:rtl;
+  overflow-x:hidden;
+}
+body{
+  min-height:100vh;
+  background: #FDF8F6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding: 40px 24px 28px;
+}
+
+/* ===== LOGO AREA ===== */
+.logo-area{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  margin-bottom:32px;
+  margin-top: 20px;
+}
+.wifi-svg{
+  width:72px;
+  height:auto;
+  margin-bottom:14px;
+  filter: drop-shadow(0 4px 12px rgba(225,29,72,0.18));
+}
+.brand-ar{
+  font-size:40px;
+  font-weight:900;
+  color:#1C1917;
+  line-height:1;
+  letter-spacing:-1px;
+}
+.brand-en{
+  font-size:11px;
+  font-weight:700;
+  color:#A8A29E;
+  letter-spacing:4px;
+  margin-top:4px;
+}
+.tagline-1{
+  font-size:14px;
+  font-weight:600;
+  color:#44403C;
+  margin-top:16px;
+}
+.tagline-2{
+  font-size:12px;
+  font-weight:400;
+  color:#A8A29E;
+  margin-top:4px;
+}
+
+/* ===== FORM AREA ===== */
+.form-area{
+  width:100%;
+  max-width:380px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* Error */
+.err{
+  background:#FFF1F2;
+  border:1px solid #FECDD3;
+  border-radius:16px;
+  padding:12px 16px;
+  font-size:13px;
+  color:#E11D48;
+  text-align:center;
+  display:none;
+  font-weight:600;
+}
+.err.on{display:block}
+
+/* Input */
+.field{
+  position:relative;
+  width:100%;
+}
+.field input{
+  width:100%;
+  background:#FFFFFF;
+  border:1.5px solid #F5F5F4;
+  border-radius:18px;
+  padding:16px 52px 16px 16px;
+  color:#1C1917;
+  font-family:'Cairo',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+  direction:rtl;
+  caret-color:#E11D48;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.field input::placeholder{
+  color:#D6D3D1;
+  font-size:13.5px;
+  font-weight:500;
+}
+.field input:focus{
+  border-color:#FECDD3;
+  box-shadow:0 0 0 4px rgba(225,29,72,0.08);
+}
+.field .ico{
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#D6D3D1;
+  display:flex;
+  pointer-events:none;
+}
+.field .ico-left{
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#D6D3D1;
+  display:flex;
+  cursor:pointer;
+}
+.field .ico-left:hover{color:#78716C}
+
+/* Remember */
+.remember{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  user-select:none;
+  padding: 4px 2px;
+}
+.chk{
+  width:22px;height:22px;
+  border-radius:8px;
+  border:2px solid #E7E5E4;
+  background:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:all .2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.chk.on{
+  background:#E11D48;
+  border-color:#E11D48;
+}
+.chk.on::after{
+  content:'';
+  display:block;
+  width:5px;height:9px;
+  border:2px solid #fff;
+  border-top:none;border-right:none;
+  transform:rotate(-45deg) translateY(-1px);
+}
+.rem-label{
+  font-size:13px;
+  color:#78716C;
+  font-weight:600;
+}
+
+/* Login Button */
+.btn-login{
+  width:100%;
+  background:linear-gradient(135deg, #BE123C 0%, #E11D48 50%, #BE123C 100%);
+  border:none;
+  border-radius:18px;
+  padding:17px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:#fff;
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 8px 28px rgba(225,29,72,0.25);
+  transition:all .22s;
+  position:relative;
+  overflow:hidden;
+  margin-top: 4px;
+}
+.btn-login:hover{box-shadow:0 12px 36px rgba(225,29,72,0.32);transform:translateY(-1px)}
+.btn-login:active{transform:translateY(1px);box-shadow:0 4px 16px rgba(225,29,72,0.20)}
+.btn-login .arrow-ico{
+  background:rgba(255,255,255,0.20);
+  border-radius:50%;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+/* Divider */
+.div-text{
+  text-align:center;
+  font-size:12px;
+  color:#D6D3D1;
+  font-weight:600;
+  margin:6px 0;
+}
+
+/* Quick Actions */
+.quick-row{
+  display:flex;
+  justify-content:space-around;
+  gap:12px;
+  margin-top:10px;
+}
+.q-btn{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  text-decoration:none;
+  background:#FFFFFF;
+  border:1px solid #F5F5F4;
+  border-radius:20px;
+  padding:18px 8px;
+  transition:all .2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.q-btn:hover{
+  background:#FFF1F2;
+  border-color:#FECDD3;
+  transform:translateY(-2px);
+  box-shadow: 0 6px 16px rgba(225,29,72,0.08);
+}
+.q-icon{
+  width:44px;height:44px;
+  border-radius:14px;
+  background:#F5F5F4;
+  display:flex;align-items:center;justify-content:center;
+}
+.q-icon svg{width:22px;height:22px}
+.q-label{
+  font-size:11px;
+  color:#78716C;
+  font-weight:700;
+  text-align:center;
+}
+
+/* Footer */
+.footer-text{
+  font-size:11px;
+  color:#D6D3D1;
+  text-align:center;
+  margin-top:20px;
+  font-weight:500;
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- LOGO -->
+<div class="logo-area">
+  <svg class="wifi-svg" viewBox="0 0 80 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 48 C42.2 48 44 49.8 44 52 C44 54.2 42.2 56 40 56 C37.8 56 36 54.2 36 52 C36 49.8 37.8 48 40 48Z" fill="#E11D48"/>
+    <path d="M28 38 C31.8 34 35.7 32 40 32 C44.3 32 48.2 34 52 38" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M18 28 C24.5 21 32 17.5 40 17.5 C48 17.5 55.5 21 62 28" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M7 17 C17 7 28 2 40 2 C52 2 63 7 73 17" stroke="#E11D48" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="brand-ar">حسن نت</div>
+  <div class="brand-en">HASSAN NET</div>
+  <div class="tagline-1">إنترنت سريع .. اتصال دائم</div>
+  <div class="tagline-2">خدمة إنترنت موثوقة وسريعة للجميع</div>
+</div>
+
+<!-- FORM -->
+<form class="form-area" name="login" action="$(link-login-only)" method="post" onsubmit="onSubmit()">
+  <input type="hidden" name="dst" value="$(link-orig)">
+  <input type="hidden" name="popup" value="true">
+
+  <div class="err $(if error)on$(endif)" id="errBox">$(error)</div>
+
+  <!-- Username -->
+  <div class="field">
+    <div class="ico">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    </div>
+    <input type="text" name="username" id="uname"  placeholder="اسم المستخدم أو رقم الكرت" autocomplete="username">
+  </div>
+
+  <!-- Password -->
+  <div class="field">
+    <div class="ico">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    </div>
+    <input type="password" name="password" id="pass" placeholder="كلمة المرور" autocomplete="current-password">
+    <span class="ico-left" onclick="toggleEye()" id="eyeBtn">
+      <svg id="eyeShow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+    </span>
+  </div>
+
+  <!-- Remember -->
+  <label class="remember" onclick="toggleChk()">
+    <div class="chk" id="chk"></div>
+    <span class="rem-label">حفظ البيانات</span>
+  </label>
+
+  <!-- Login -->
+  <button type="submit" class="btn-login" id="loginBtn">
+    <span style="font-size:16px;font-weight:800;z-index:1">تسجيل الدخول</span>
+    <div class="arrow-ico" style="z-index:1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/>
+      </svg>
+    </div>
+  </button>
+
+  <div class="div-text">أو استخدم كرت جديد</div>
+
+  <!-- Quick Actions -->
+  <div class="quick-row">
+    <a class="q-btn" href="support.html">
+      <div class="q-icon" style="background:#FFF1F2;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+        </svg>
+      </div>
+      <span class="q-label">دعم فني</span>
+    </a>
+    <a class="q-btn" href="packages.html">
+      <div class="q-icon" style="background:#EFF6FF;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+      </div>
+      <span class="q-label">أسعار الباقات</span>
+    </a>
+    <a class="q-btn" href="#">
+      <div class="q-icon" style="background:#F5F3FF;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-linecap="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <span class="q-label">موقعنا</span>
+    </a>
+  </div>
+</form>
+
+<div class="footer-text">© حسن نت - جميع الحقوق محفوظة</div>
+
+<script>
+let chkOn = false;
+function toggleChk(){
+  chkOn = !chkOn;
+  document.getElementById('chk').classList.toggle('on', chkOn);
+}
+let eyeOpen = false;
+function toggleEye(){
+  eyeOpen = !eyeOpen;
+  document.getElementById('pass').type = eyeOpen ? 'text' : 'password';
+}
+function onSubmit(){
+  const btn = document.getElementById('loginBtn');
+  btn.style.opacity = '0.85';
+  btn.disabled = true;
+}
+window.addEventListener('DOMContentLoaded', function(){
+  const err = document.getElementById('errBox');
+  if(err && err.textContent.trim() && err.textContent.trim() !== '$(error)'){
+    err.classList.add('on');
+  }
+});
+</script>
+</body>
+</html>
+</script>
+</body>
+</html>
